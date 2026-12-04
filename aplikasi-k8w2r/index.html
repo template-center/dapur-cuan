@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5B3A29">
+<title>Dapur Cuan – HPP, Pesanan & Laba Usaha Kue</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#FFF8EE;--card:#fff;--ink:#2B1D14;--mut:#7A6A5E;--br:#5B3A29;--ac:#E8833A;--ok:#2E7D4F;--bad:#C0392B;--line:#EFE3D3}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--br);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:17px;margin:0;line-height:1.2}
+header small{display:block;opacity:.75;font-weight:400;font-size:12px}
+.iconbtn{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;padding:8px 11px;font-size:18px}
+main{padding:14px;max-width:560px;margin:0 auto}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05);border:1px solid var(--line)}
+.card h2{font-size:15px;margin:0 0 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat .l{font-size:12px;color:var(--mut)}
+.stat .v{font-size:18px;font-weight:700;margin-top:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row:last-of-type{border-bottom:0}
+.row .t{font-weight:600}
+.s{font-size:12px;color:var(--mut)}
+.pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;background:#F3E7D8;color:var(--br);font-weight:600;white-space:nowrap}
+.pill.ok{background:#E3F3E8;color:var(--ok)}.pill.bad{background:#FBE5E2;color:var(--bad)}.pill.ac{background:#FDEBDC;color:#B35A17}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 14px;font-weight:700;font-size:15px;background:var(--ac);color:#fff;width:100%;font-family:inherit;cursor:pointer}
+.btn.sec{background:#F3E7D8;color:var(--br)}
+.btn.sm{width:auto;padding:9px 12px;font-size:13px}
+.btn.wa{background:#1FAF55}
+.btn.danger{background:#FBE5E2;color:var(--bad)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #E2D3C0;border-radius:10px;font-size:16px;background:#fff;color:var(--ink);font-family:inherit}
+textarea{font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;padding:8px 0 10px;font-size:11px;color:var(--mut);font-family:inherit}
+nav button b{display:block;font-size:20px;line-height:1.3}
+nav button.on{color:var(--br);font-weight:700}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .in{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px 28px}
+.sheet h3{margin:0 0 6px;font-size:17px}
+.big{font-size:28px;font-weight:800;color:var(--br)}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.45}
+.empty{text-align:center;color:var(--mut);padding:18px 8px;font-size:14px}
+.itemrow{display:grid;grid-template-columns:1fr 84px 38px;gap:6px;align-items:center;margin-bottom:6px}
+.x{border:0;background:#FBE5E2;color:var(--bad);border-radius:8px;height:42px;font-size:18px;cursor:pointer}
+.hero{background:linear-gradient(135deg,#5B3A29,#8A5A3C);color:#fff;border:0}
+.hero h2{color:#fff;font-size:16px}
+.steps>div{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:14px}
+.steps span{background:#fff;color:var(--br);border-radius:99px;width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.seg{display:flex;gap:6px;overflow:auto;margin-bottom:10px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:13px;white-space:nowrap;font-family:inherit;color:var(--ink)}
+.seg button.on{background:var(--br);color:#fff;border-color:var(--br)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2B1D14;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;display:none;max-width:90%;text-align:center}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px}
+.kv.tot{font-weight:800;border-top:1px dashed #D9C6AF;margin-top:4px;padding-top:8px}
+.prompt{background:#FFFDF8;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.prompt b{display:block;margin-bottom:4px}
+.prompt p{font-size:13px;white-space:pre-wrap;margin:0 0 8px;color:#4a3a2e}
+</style>
+</head>
+<body>
+<header>
+  <h1><span id="usaha">Dapur Cuan</span><small>Dapur Cuan · HPP, pesanan & laba</small></h1>
+  <button class="iconbtn" onclick="pengaturan()" aria-label="Pengaturan">⚙️</button>
+</header>
+<main></main>
+<nav>
+  <button data-t="home" onclick="go('home')"><b>🏠</b>Beranda</button>
+  <button data-t="resep" onclick="go('resep')"><b>🧁</b>Resep</button>
+  <button data-t="pesanan" onclick="go('pesanan')"><b>🧾</b>Pesanan</button>
+  <button data-t="bahan" onclick="go('bahan')"><b>🥚</b>Bahan</button>
+  <button data-t="laporan" onclick="go('laporan')"><b>📊</b>Laporan</button>
+</nav>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='dapurcuan_v1';
+const uid=()=>Math.random().toString(36).slice(2,10);
+function ymd(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isNaN(n)?0:n};
+const rp=n=>(n<0?'−':'')+'Rp'+Math.round(Math.abs(n||0)).toLocaleString('id-ID');
+const rpU=n=>'Rp'+(n||0).toLocaleString('id-ID',{maximumFractionDigits:n<100?2:0});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtQ=(q,s)=>(Math.round(num(q)*10)/10).toLocaleString('id-ID')+' '+s;
+function tglID(s){if(!s)return '-';const d=new Date(s+'T00:00');return d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'})}
+let S,tab='home',pSeg='aktif',bSeg='daftar',bulan=null,draft=null,po=null;
+
+/* ---------- data contoh ---------- */
+function contoh(){
+  const B=(nama,harga,isi,satuan,stok,min)=>({id:uid(),nama,harga,isi,satuan,stok,min});
+  const b={
+    terigu:B('Tepung terigu protein sedang',14000,1000,'gram',2000,1000),
+    gula:B('Gula pasir',18000,1000,'gram',1500,1000),
+    telur:B('Telur ayam',30000,16,'butir',20,10),
+    margarin:B('Margarin',10000,200,'gram',400,200),
+    butter:B('Butter',45000,500,'gram',250,250),
+    coklat:B('Cokelat bubuk',12000,100,'gram',100,100),
+    dcc:B('Dark cooking chocolate',25000,250,'gram',250,250),
+    susu:B('Susu cair full cream',20000,1000,'ml',1000,500),
+    minyak:B('Minyak goreng',18000,1000,'ml',1000,500),
+    ragi:B('Ragi instan',3000,11,'gram',22,11),
+    keju:B('Keju cheddar',20000,165,'gram',165,165),
+    selai:B('Selai nanas',30000,500,'gram',0,500),
+    maizena:B('Tepung maizena',8000,150,'gram',150,150)
+  };
+  const R=(nama,hasil,kemasan,items,margin=50)=>({id:uid(),nama,hasil,kemasan,overhead:10,margin,harga:0,items:items.map(([k,q])=>({bahanId:b[k].id,qty:q}))});
+  const r=[
+    R('Brownies panggang (per potong)',16,1000,[['dcc',150],['margarin',100],['gula',150],['telur',3],['terigu',80],['coklat',25]]),
+    R('Bolu pandan (per potong)',12,800,[['terigu',150],['gula',150],['telur',5],['margarin',100],['susu',100]]),
+    R('Nastar (toples 500 g)',1,6000,[['terigu',300],['butter',150],['margarin',100],['gula',40],['telur',2],['keju',40],['selai',350],['maizena',30]],45),
+    R('Donat kentang',20,500,[['terigu',500],['gula',60],['telur',2],['ragi',11],['margarin',50],['susu',200],['minyak',500]]),
+    R('Roti sobek (per bungkus)',4,1500,[['terigu',500],['gula',75],['telur',1],['ragi',11],['butter',50],['susu',250]])
+  ];
+  const plus=n=>{const x=new Date();x.setDate(x.getDate()+n);return ymd(x)};
+  const p=[
+    {id:uid(),nama:'Bu Sari (contoh)',wa:'',tgl:plus(1),items:[{resepId:r[0].id,qty:16},{resepId:r[1].id,qty:12}],dp:100000,status:'baru',catatan:'Contoh pesanan, boleh dihapus'},
+    {id:uid(),nama:'Mas Dika (contoh)',wa:'',tgl:plus(3),items:[{resepId:r[2].id,qty:3}],dp:0,status:'proses',catatan:''},
+    {id:uid(),nama:'Arisan RT 05 (contoh)',wa:'',tgl:ymd(),items:[{resepId:r[3].id,qty:40}],dp:0,status:'selesai',catatan:''}
+  ];
+  return {v:1,setting:{usaha:'Dapur Kue Saya'},bahan:Object.values(b),resep:r,pesanan:p,biaya:[{id:uid(),tgl:ymd(),ket:'Gas elpiji (contoh)',jumlah:22000}],onboard:true};
+}
+
+/* ---------- hitungan ---------- */
+const bahanById=id=>S.bahan.find(x=>x.id===id);
+const resepById=id=>S.resep.find(x=>x.id===id);
+const hpu=b=>b&&num(b.isi)>0?num(b.harga)/num(b.isi):0;
+function hitung(r){
+  if(!r)return {bahan:0,batch:0,hpp:0,saran:0,harga:0,untung:0,pct:0};
+  let bahan=0;(r.items||[]).forEach(i=>bahan+=num(i.qty)*hpu(bahanById(i.bahanId)));
+  const hasil=Math.max(1,num(r.hasil));
+  const batch=bahan*(1+num(r.overhead)/100)+num(r.kemasan)*hasil;
+  const hpp=batch/hasil;
+  const m=Math.min(90,Math.max(0,num(r.margin)));
+  const saran=Math.ceil(hpp/(1-m/100)/500)*500;
+  const harga=num(r.harga)>0?num(r.harga):saran;
+  return {bahan,batch,hpp,saran,harga,untung:harga-hpp,pct:harga>0?(harga-hpp)/harga*100:0};
+}
+function totPesanan(p){let t=0,h=0;p.items.forEach(i=>{t+=num(i.qty)*num(i.harga);const r=resepById(i.resepId);if(r)h+=num(i.qty)*hitung(r).hpp});return {total:t,hpp:h,sisa:t-num(p.dp)}}
+function kebutuhan(){
+  const need={};
+  S.pesanan.filter(p=>p.status!=='selesai').forEach(p=>p.items.forEach(i=>{const r=resepById(i.resepId);if(!r)return;const f=num(i.qty)/Math.max(1,num(r.hasil));r.items.forEach(x=>need[x.bahanId]=(need[x.bahanId]||0)+f*num(x.qty))}));
+  return S.bahan.map(b=>{const n=need[b.id]||0,kurang=Math.max(0,n-num(b.stok));return {b,n,kurang,beli:kurang>0?Math.ceil(kurang/Math.max(1,num(b.isi))):0,rendah:num(b.stok)<num(b.min)}});
+}
+function kurangiStok(p){p.items.forEach(i=>{const r=resepById(i.resepId);if(!r)return;const f=num(i.qty)/Math.max(1,num(r.hasil));r.items.forEach(x=>{const b=bahanById(x.bahanId);if(b)b.stok=Math.max(0,Math.round((num(b.stok)-f*num(x.qty))*10)/10)})})}
+function laporan(mo){
+  const P=S.pesanan.filter(p=>p.status==='selesai'&&(p.tgl||'').slice(0,7)===mo);let omzet=0,hpp=0;const per={};
+  P.forEach(p=>p.items.forEach(i=>{const r=resepById(i.resepId),v=num(i.qty)*num(i.harga),c=r?num(i.qty)*hitung(r).hpp:0;omzet+=v;hpp+=c;const k=r?r.nama:'(resep dihapus)';per[k]=per[k]||{q:0,v:0,u:0};per[k].q+=num(i.qty);per[k].v+=v;per[k].u+=v-c}));
+  const B=S.biaya.filter(b=>(b.tgl||'').slice(0,7)===mo);const biaya=B.reduce((s,b)=>s+num(b.jumlah),0);
+  return {omzet,hpp,biaya,laba:omzet-hpp-biaya,per,B,n:P.length};
+}
+
+/* ---------- simpan ---------- */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Gagal menyimpan di perangkat ini')}}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2200)}
+function openSheet(h){document.getElementById('sheetIn').innerHTML=h;document.getElementById('sheet').classList.add('on');document.getElementById('sheetIn').scrollTop=0}
+function closeSheet(){document.getElementById('sheet').classList.remove('on')}
+function go(t){tab=t;render();window.scrollTo(0,0)}
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  document.getElementById('usaha').textContent=S.setting.usaha||'Dapur Cuan';
+  document.querySelector('main').innerHTML=({home,resep:resepPage,pesanan:pesananPage,bahan:bahanPage,laporan:laporanPage})[tab]();
+}
+const warna=v=>v>=0?'var(--ok)':'var(--bad)';
+
+/* ---------- beranda ---------- */
+function home(){
+  const L=laporan(ymd().slice(0,7));
+  const akt=S.pesanan.filter(p=>p.status!=='selesai').sort((a,b)=>a.tgl.localeCompare(b.tgl));
+  const K=kebutuhan().filter(k=>k.kurang>0||k.rendah);
+  const top=S.resep.map(r=>({r,h:hitung(r)})).sort((a,b)=>b.h.untung-a.h.untung).slice(0,3);
+  let h='';
+  if(S.onboard)h+=`<div class="card hero"><h2>👋 Mulai dalam 5 menit</h2><div class="steps">
+    <div><span>1</span><div>Cek <b>harga bahan</b>, ganti dengan harga belanjamu.</div></div>
+    <div><span>2</span><div>Buka <b>Resep</b>: harga jual & untung per kue langsung muncul.</div></div>
+    <div><span>3</span><div>Catat <b>pesanan</b> & kirim nota ke WA pelanggan.</div></div></div>
+    <div class="btns"><button class="btn sm" onclick="go('bahan')">1. Cek harga bahan</button><button class="btn sm sec" onclick="go('resep')">2. Lihat resep</button></div>
+    <div class="hint" style="color:#F3E0CC">Data yang tampil sekarang adalah contoh. <a style="color:#fff" href="#" onclick="kosongkan();return false">Hapus contoh pesanan</a> · <a style="color:#fff" href="#" onclick="S.onboard=false;save();render();return false">Tutup panduan</a></div></div>`;
+  h+=`<div class="grid2" style="margin-bottom:12px">
+    <div class="stat"><div class="l">Omzet bulan ini</div><div class="v">${rp(L.omzet)}</div></div>
+    <div class="stat"><div class="l">Laba bersih bulan ini</div><div class="v" style="color:${warna(L.laba)}">${rp(L.laba)}</div></div>
+    <div class="stat"><div class="l">Pesanan aktif</div><div class="v">${akt.length}</div></div>
+    <div class="stat"><div class="l">Belum dibayar</div><div class="v">${rp(akt.reduce((s,p)=>s+Math.max(0,totPesanan(p).sisa),0))}</div></div></div>`;
+  h+=`<div class="card"><h2>📅 Pesanan terdekat</h2>${akt.slice(0,5).map(rowPesanan).join('')||'<div class="empty">Belum ada pesanan aktif.</div>'}<div class="btns"><button class="btn" onclick="formPesanan()">+ Catat pesanan</button></div></div>`;
+  h+=`<div class="card"><h2>🛒 Perlu dibeli</h2>${K.slice(0,5).map(k=>`<div class="row" onclick="bSeg='belanja';go('bahan')"><div><div class="t">${esc(k.b.nama)}</div><div class="s">${k.kurang>0?'Kurang '+fmtQ(k.kurang,k.b.satuan)+' untuk pesanan':'Stok di bawah minimum'}</div></div><span class="pill bad">${k.beli>0?'Beli '+k.beli+'×':'Cek stok'}</span></div>`).join('')||'<div class="empty">Stok aman untuk semua pesanan 👍</div>'}</div>`;
+  h+=`<div class="card"><h2>🏆 Menu paling untung (per pcs)</h2>${top.map(({r,h})=>`<div class="row" onclick="detailResep('${r.id}')"><div><div class="t">${esc(r.nama)}</div><div class="s">Jual ${rp(h.harga)} · modal ${rp(h.hpp)}</div></div><b style="color:${warna(h.untung)}">+${rp(h.untung)}</b></div>`).join('')||'<div class="empty">Belum ada resep.</div>'}</div>`;
+  return h;
+}
+
+/* ---------- resep ---------- */
+function resepPage(){
+  return `<div class="card"><h2>🧁 Resep & harga jual</h2><div class="hint" style="margin-top:0">Ketuk resep untuk lihat rincian modal. Harga saran dibulatkan ke atas per Rp500.</div>
+  ${S.resep.map(r=>{const h=hitung(r);return `<div class="row" onclick="detailResep('${r.id}')"><div><div class="t">${esc(r.nama)}</div><div class="s">Modal ${rp(h.hpp)} · jual ${rp(h.harga)}</div></div><div style="text-align:right"><b style="color:${warna(h.untung)}">+${rp(h.untung)}</b><div class="s">untung ${Math.round(h.pct)}%</div></div></div>`}).join('')||'<div class="empty">Belum ada resep.</div>'}
+  <div class="btns"><button class="btn" onclick="formResep()">+ Resep baru</button><button class="btn wa" onclick="shareHarga()">Kirim daftar harga ke WA</button></div></div>`;
+}
+function detailResep(id){
+  const r=resepById(id),h=hitung(r);
+  openSheet(`<h3>${esc(r.nama)}</h3><div class="hint" style="margin-top:0">Hasil ${num(r.hasil)} pcs per adonan</div>
+  <div class="card" style="margin-top:10px"><div class="s">Harga jual per pcs</div><div class="big">${rp(h.harga)}</div><div class="hint">${num(r.harga)>0?'Harga yang kamu tentukan':'Harga saran untuk untung '+num(r.margin)+'%'} · untung <b>${rp(h.untung)}</b>/pcs · <b>${rp(h.untung*num(r.hasil))}</b> per adonan</div></div>
+  <div class="card"><h2>Rincian modal per adonan</h2>${r.items.map(i=>{const b=bahanById(i.bahanId);return b?`<div class="kv"><span>${esc(b.nama)} · ${fmtQ(i.qty,b.satuan)}</span><span>${rp(num(i.qty)*hpu(b))}</span></div>`:''}).join('')}
+  <div class="kv"><span>Gas, listrik, dll (${num(r.overhead)}%)</span><span>${rp(h.bahan*num(r.overhead)/100)}</span></div>
+  <div class="kv"><span>Kemasan (${rp(r.kemasan)} × ${num(r.hasil)})</span><span>${rp(num(r.kemasan)*num(r.hasil))}</span></div>
+  <div class="kv tot"><span>Total modal per adonan</span><span>${rp(h.batch)}</span></div>
+  <div class="kv tot"><span>Modal per pcs (HPP)</span><span>${rp(h.hpp)}</span></div></div>
+  <div class="btns"><button class="btn" onclick="formResep('${r.id}')">Ubah resep</button><button class="btn sec" onclick="closeSheet()">Tutup</button></div>`);
+}
+function formResep(id){
+  const r=id?resepById(id):null;
+  draft=r?JSON.parse(JSON.stringify(r)):{id:uid(),nama:'',hasil:10,kemasan:500,overhead:10,margin:50,harga:0,items:[{bahanId:S.bahan[0]?.id||'',qty:''}]};
+  openSheet(`<h3>${r?'Ubah resep':'Resep baru'}</h3>
+  <label>Nama kue</label><input value="${esc(draft.nama)}" oninput="draft.nama=this.value" placeholder="mis. Brownies fudgy">
+  <div class="grid2"><div><label>Hasil per adonan (pcs)</label><input type="number" inputmode="decimal" value="${draft.hasil}" oninput="draft.hasil=this.value;liveR()"></div>
+  <div><label>Kemasan per pcs (Rp)</label><input type="number" inputmode="decimal" value="${draft.kemasan}" oninput="draft.kemasan=this.value;liveR()"></div>
+  <div><label>Gas, listrik, dll (%)</label><input type="number" inputmode="decimal" value="${draft.overhead}" oninput="draft.overhead=this.value;liveR()"></div>
+  <div><label>Target untung (%)</label><input type="number" inputmode="decimal" value="${draft.margin}" oninput="draft.margin=this.value;liveR()"></div></div>
+  <label>Bahan & takaran per adonan</label><div id="items"></div>
+  <button class="btn sec sm" onclick="draft.items.push({bahanId:S.bahan[0]?.id||'',qty:''});drawItems()">+ Tambah bahan</button>
+  <label>Harga jual sendiri (opsional, kosongkan = pakai harga saran)</label><input type="number" inputmode="decimal" value="${num(draft.harga)||''}" oninput="draft.harga=this.value;liveR()">
+  <div class="card" id="liveR" style="margin-top:12px"></div>
+  <div class="btns"><button class="btn" onclick="simpanResep()">Simpan resep</button>${r?`<button class="btn danger sm" onclick="hapus('resep','${draft.id}')">Hapus</button>`:''}<button class="btn sec sm" onclick="closeSheet()">Batal</button></div>`);
+  drawItems();
+}
+function drawItems(){
+  const el=document.getElementById('items');
+  if(!S.bahan.length){el.innerHTML='<div class="hint">Belum ada bahan. Tambahkan dulu di menu Bahan.</div>';return}
+  el.innerHTML=draft.items.map((it,ix)=>{const b=bahanById(it.bahanId);return `<div class="itemrow"><select onchange="draft.items[${ix}].bahanId=this.value;drawItems()">${S.bahan.map(x=>`<option value="${x.id}" ${x.id===it.bahanId?'selected':''}>${esc(x.nama)}</option>`).join('')}</select><input type="number" inputmode="decimal" placeholder="${b?b.satuan:''}" value="${it.qty===''?'':num(it.qty)}" oninput="draft.items[${ix}].qty=this.value;liveR()"><button class="x" onclick="draft.items.splice(${ix},1);drawItems()">×</button></div>`}).join('')+'<div class="hint">Isi takaran sesuai satuan bahan (gram / ml / butir / pcs).</div>';
+  liveR();
+}
+function liveR(){const el=document.getElementById('liveR');if(!el)return;const h=hitung(draft);el.innerHTML=`<div class="kv"><span>Modal per pcs</span><b>${rp(h.hpp)}</b></div><div class="kv"><span>Harga jual saran</span><b>${rp(h.saran)}</b></div><div class="kv tot"><span>Untung per pcs</span><span style="color:${warna(h.untung)}">${rp(h.untung)} (${Math.round(h.pct)}%)</span></div>`}
+function simpanResep(){
+  if(!draft.nama.trim())return toast('Isi nama kue dulu');
+  draft.items=draft.items.filter(i=>i.bahanId&&num(i.qty)>0);
+  ['hasil','kemasan','overhead','margin','harga'].forEach(k=>draft[k]=num(draft[k]));
+  draft.items.forEach(i=>i.qty=num(i.qty));
+  const ix=S.resep.findIndex(r=>r.id===draft.id);ix>=0?S.resep[ix]=draft:S.resep.push(draft);
+  save();closeSheet();render();toast('Resep tersimpan');
+}
+function shareHarga(){shareText(`*Daftar Harga – ${S.setting.usaha}*\n\n`+S.resep.map(r=>`• ${r.nama}: ${rp(hitung(r).harga)}`).join('\n')+`\n\nPesan lewat WA ini ya, kak 🙏`)}
+
+/* ---------- pesanan ---------- */
+function pillStatus(p){if(p.status==='selesai')return '<span class="pill ok">Selesai</span>';if(p.tgl===ymd())return '<span class="pill bad">Hari ini</span>';if(p.tgl<ymd())return '<span class="pill bad">Lewat</span>';return p.status==='proses'?'<span class="pill ac">Diproses</span>':'<span class="pill">Baru</span>'}
+function rowPesanan(p){const t=totPesanan(p),lunas=t.sisa<=0;return `<div class="row" onclick="detailPesanan('${p.id}')"><div><div class="t">${esc(p.nama)}</div><div class="s">${tglID(p.tgl)} · ${p.items.length} menu · ${rp(t.total)}</div></div><div style="text-align:right">${pillStatus(p)}<div style="margin-top:4px"><span class="pill ${lunas?'ok':'ac'}">${lunas?'Lunas':'Sisa '+rp(t.sisa)}</span></div></div></div>`}
+function pesananPage(){
+  const L=S.pesanan.filter(p=>pSeg==='semua'||(pSeg==='aktif'?p.status!=='selesai':p.status==='selesai')).sort((a,b)=>pSeg==='aktif'?a.tgl.localeCompare(b.tgl):b.tgl.localeCompare(a.tgl));
+  return `<div class="seg">${[['aktif','Aktif'],['selesai','Selesai'],['semua','Semua']].map(([k,l])=>`<button class="${pSeg===k?'on':''}" onclick="pSeg='${k}';render()">${l}</button>`).join('')}</div>
+  <div class="card">${L.map(rowPesanan).join('')||'<div class="empty">Belum ada pesanan di sini.</div>'}<div class="btns"><button class="btn" onclick="formPesanan()">+ Catat pesanan</button></div></div>`;
+}
+function detailPesanan(id){
+  const p=S.pesanan.find(x=>x.id===id),t=totPesanan(p);
+  openSheet(`<h3>${esc(p.nama)}</h3><div class="hint" style="margin-top:0">Ambil/kirim: ${tglID(p.tgl)} &nbsp;${pillStatus(p)}</div>
+  <div class="card" style="margin-top:10px">${p.items.map(i=>{const r=resepById(i.resepId);return `<div class="kv"><span>${num(i.qty)}× ${esc(r?r.nama:'(resep dihapus)')}</span><span>${rp(num(i.qty)*num(i.harga))}</span></div>`}).join('')}
+  <div class="kv tot"><span>Total</span><span>${rp(t.total)}</span></div><div class="kv"><span>Sudah dibayar</span><span>${rp(p.dp)}</span></div><div class="kv"><span>Sisa bayar</span><b>${rp(Math.max(0,t.sisa))}</b></div><div class="kv"><span>Perkiraan untung</span><b style="color:${warna(t.total-t.hpp)}">${rp(t.total-t.hpp)}</b></div>${p.catatan?`<div class="hint">📝 ${esc(p.catatan)}</div>`:''}</div>
+  <div class="btns"><button class="btn wa" onclick="shareText(nota('${p.id}'),'${esc(p.wa)}')">Kirim nota ke WA</button>
+  ${p.status!=='selesai'?`${p.status!=='proses'?`<button class="btn sec sm" onclick="setStatus('${p.id}','proses')">Tandai diproses</button>`:''}<button class="btn sec sm" onclick="selesai('${p.id}')">✓ Tandai selesai</button>`:''}
+  ${t.sisa>0?`<button class="btn sec sm" onclick="lunas('${p.id}')">Tandai lunas</button>`:''}
+  <button class="btn sec sm" onclick="formPesanan('${p.id}')">Ubah</button><button class="btn danger sm" onclick="hapus('pesanan','${p.id}')">Hapus</button></div>`);
+}
+function nota(id){const p=S.pesanan.find(x=>x.id===id),t=totPesanan(p);return `*Nota Pesanan – ${S.setting.usaha}*\nNama: ${p.nama}\nTanggal ambil: ${tglID(p.tgl)}\n\n`+p.items.map(i=>{const r=resepById(i.resepId);return `• ${num(i.qty)}× ${r?r.nama:'-'} @${rp(i.harga)} = ${rp(num(i.qty)*num(i.harga))}`}).join('\n')+`\n\n*Total: ${rp(t.total)}*\nSudah dibayar: ${rp(p.dp)}\nSisa: ${rp(Math.max(0,t.sisa))}${p.catatan?'\nCatatan: '+p.catatan:''}\n\nTerima kasih sudah pesan 🙏`}
+function setStatus(id,s){const p=S.pesanan.find(x=>x.id===id);p.status=s;save();render();detailPesanan(id);toast('Status diperbarui')}
+function lunas(id){const p=S.pesanan.find(x=>x.id===id);p.dp=totPesanan(p).total;save();render();detailPesanan(id);toast('Pesanan lunas')}
+function selesai(id){const p=S.pesanan.find(x=>x.id===id);p.status='selesai';kurangiStok(p);save();render();detailPesanan(id);toast('Selesai! Stok bahan otomatis berkurang')}
+function itemBaru(){const r=S.resep[0];return {resepId:r?r.id:'',qty:1,harga:r?hitung(r).harga:0}}
+function formPesanan(id){
+  const p=id?S.pesanan.find(x=>x.id===id):null;const d=new Date();d.setDate(d.getDate()+1);
+  po=p?JSON.parse(JSON.stringify(p)):{id:uid(),nama:'',wa:'',tgl:ymd(d),items:[itemBaru()],dp:'',status:'baru',catatan:''};
+  if(!S.resep.length)return toast('Buat resep dulu di menu Resep');
+  openSheet(`<h3>${p?'Ubah pesanan':'Pesanan baru'}</h3>
+  <label>Nama pelanggan</label><input value="${esc(po.nama)}" oninput="po.nama=this.value" placeholder="mis. Bu Rina">
+  <div class="grid2"><div><label>No. WA (opsional)</label><input type="tel" value="${esc(po.wa)}" oninput="po.wa=this.value" placeholder="08xx"></div><div><label>Tanggal ambil</label><input type="date" value="${po.tgl}" oninput="po.tgl=this.value"></div></div>
+  <label>Menu yang dipesan <span class="s">(menu · jumlah · harga/pcs)</span></label><div id="pitems"></div><button class="btn sec sm" onclick="po.items.push(itemBaru());drawP()">+ Tambah menu</button>
+  <div class="grid2"><div><label>DP / sudah bayar (Rp)</label><input type="number" inputmode="decimal" value="${num(po.dp)||''}" oninput="po.dp=this.value;liveP()"></div><div><label>Status</label><select onchange="po.status=this.value">${[['baru','Baru'],['proses','Diproses'],['selesai','Selesai']].map(([k,l])=>`<option value="${k}" ${po.status===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+  <label>Catatan</label><input value="${esc(po.catatan)}" oninput="po.catatan=this.value" placeholder="mis. tulisan di kue, alamat kirim">
+  <div class="card" id="liveP" style="margin-top:12px"></div>
+  <div class="btns"><button class="btn" onclick="simpanPesanan()">Simpan pesanan</button><button class="btn sec sm" onclick="closeSheet()">Batal</button></div>`);
+  drawP();
+}
+function drawP(){document.getElementById('pitems').innerHTML=po.items.map((it,ix)=>`<div class="itemrow" style="grid-template-columns:1fr 58px 86px 38px"><select onchange="po.items[${ix}].resepId=this.value;po.items[${ix}].harga=hitung(resepById(this.value)).harga;drawP()">${S.resep.map(r=>`<option value="${r.id}" ${r.id===it.resepId?'selected':''}>${esc(r.nama)}</option>`).join('')}</select><input type="number" inputmode="numeric" value="${num(it.qty)}" oninput="po.items[${ix}].qty=this.value;liveP()" aria-label="Jumlah"><input type="number" inputmode="decimal" value="${num(it.harga)}" oninput="po.items[${ix}].harga=this.value;liveP()" aria-label="Harga per pcs"><button class="x" onclick="po.items.splice(${ix},1);drawP()">×</button></div>`).join('');liveP()}
+function liveP(){const el=document.getElementById('liveP');if(!el)return;const t=totPesanan(po);el.innerHTML=`<div class="kv"><span>Total</span><b>${rp(t.total)}</b></div><div class="kv"><span>Sisa bayar</span><span>${rp(Math.max(0,t.sisa))}</span></div><div class="kv tot"><span>Perkiraan untung</span><span style="color:${warna(t.total-t.hpp)}">${rp(t.total-t.hpp)}</span></div>`}
+function simpanPesanan(){
+  if(!po.nama.trim())return toast('Isi nama pelanggan dulu');
+  po.items=po.items.filter(i=>i.resepId&&num(i.qty)>0).map(i=>({resepId:i.resepId,qty:num(i.qty),harga:num(i.harga)}));
+  if(!po.items.length)return toast('Tambahkan minimal 1 menu');
+  po.dp=num(po.dp);
+  const ix=S.pesanan.findIndex(x=>x.id===po.id),was=ix>=0?S.pesanan[ix].status:'';
+  if(po.status==='selesai'&&was!=='selesai')kurangiStok(po);
+  ix>=0?S.pesanan[ix]=po:S.pesanan.push(po);
+  save();closeSheet();render();toast('Pesanan tersimpan');
+}
+
+/* ---------- bahan ---------- */
+function bahanPage(){
+  const seg=`<div class="seg">${[['daftar','Harga & stok'],['belanja','Daftar belanja']].map(([k,l])=>`<button class="${bSeg===k?'on':''}" onclick="bSeg='${k}';render()">${l}</button>`).join('')}</div>`;
+  if(bSeg==='belanja'){
+    const K=kebutuhan().filter(k=>k.kurang>0||k.rendah);
+    return seg+`<div class="card"><h2>🛒 Yang perlu dibeli</h2><div class="hint" style="margin-top:0">Dihitung otomatis dari pesanan aktif dan stok minimum.</div>${K.map(k=>`<div class="row" onclick="formBahan('${k.b.id}')"><div><div class="t">${esc(k.b.nama)}</div><div class="s">Butuh ${fmtQ(k.n,k.b.satuan)} · stok ${fmtQ(k.b.stok,k.b.satuan)}</div></div><span class="pill bad">${k.beli>0?k.beli+'× kemasan':'Stok rendah'}</span></div>`).join('')||'<div class="empty">Tidak ada yang perlu dibeli 👍</div>'}${K.length?`<div class="btns"><button class="btn wa" onclick="shareBelanja()">Kirim daftar belanja ke WA</button></div>`:''}</div>`;
+  }
+  return seg+`<div class="card"><h2>🥚 Harga & stok bahan</h2><div class="hint" style="margin-top:0">Ketuk bahan untuk ganti harga atau stok. Semua resep ikut terhitung ulang otomatis.</div>${S.bahan.map(b=>`<div class="row" onclick="formBahan('${b.id}')"><div><div class="t">${esc(b.nama)}</div><div class="s">${rp(b.harga)} / ${fmtQ(b.isi,b.satuan)} · ${rpU(hpu(b))} per ${b.satuan}</div></div><div style="text-align:right"><div class="s">Stok</div><span class="pill ${num(b.stok)<num(b.min)?'bad':'ok'}">${fmtQ(b.stok,b.satuan)}</span></div></div>`).join('')||'<div class="empty">Belum ada bahan.</div>'}<div class="btns"><button class="btn" onclick="formBahan()">+ Bahan baru</button></div></div>`;
+}
+function formBahan(id){
+  const b=id?bahanById(id):null;draft=b?{...b}:{id:uid(),nama:'',harga:'',isi:'',satuan:'gram',stok:0,min:0};
+  openSheet(`<h3>${b?'Ubah bahan':'Bahan baru'}</h3>
+  <label>Nama bahan</label><input value="${esc(draft.nama)}" oninput="draft.nama=this.value" placeholder="mis. Tepung terigu">
+  <div class="grid2"><div><label>Harga beli (Rp)</label><input type="number" inputmode="decimal" value="${draft.harga}" oninput="draft.harga=this.value;liveB()"></div><div><label>Satuan</label><select onchange="draft.satuan=this.value;liveB()">${['gram','ml','butir','pcs','lembar'].map(s=>`<option ${draft.satuan===s?'selected':''}>${s}</option>`).join('')}</select></div>
+  <div><label>Isi per kemasan</label><input type="number" inputmode="decimal" value="${draft.isi}" oninput="draft.isi=this.value;liveB()" placeholder="mis. 1000"></div><div><label>Stok sekarang</label><input type="number" inputmode="decimal" value="${draft.stok}" oninput="draft.stok=this.value"></div>
+  <div><label>Stok minimum</label><input type="number" inputmode="decimal" value="${draft.min}" oninput="draft.min=this.value"></div></div>
+  <div class="hint" id="liveB"></div>
+  <div class="btns"><button class="btn" onclick="simpanBahan()">Simpan bahan</button>${b?`<button class="btn danger sm" onclick="hapus('bahan','${draft.id}')">Hapus</button>`:''}<button class="btn sec sm" onclick="closeSheet()">Batal</button></div>`);
+  liveB();
+}
+function liveB(){const el=document.getElementById('liveB');if(el)el.innerHTML=num(draft.isi)>0?`Harga per ${draft.satuan}: <b>${rpU(hpu(draft))}</b>`:'Contoh: terigu Rp14.000 isi 1000 gram → Rp14 per gram.'}
+function simpanBahan(){if(!draft.nama.trim())return toast('Isi nama bahan dulu');if(num(draft.isi)<=0)return toast('Isi per kemasan harus lebih dari 0');['harga','isi','stok','min'].forEach(k=>draft[k]=num(draft[k]));const ix=S.bahan.findIndex(x=>x.id===draft.id);ix>=0?S.bahan[ix]=draft:S.bahan.push(draft);save();closeSheet();render();toast('Bahan tersimpan, resep dihitung ulang')}
+function shareBelanja(){const K=kebutuhan().filter(k=>k.kurang>0||k.rendah);shareText(`*Daftar Belanja – ${S.setting.usaha}*\n\n`+K.map(k=>`• ${k.b.nama}: ${k.beli>0?k.beli+'× kemasan '+fmtQ(k.b.isi,k.b.satuan):'stok menipis'}`).join('\n'))}
+
+/* ---------- laporan ---------- */
+function laporanPage(){
+  const mo=bulan||ymd().slice(0,7),L=laporan(mo);
+  return `<div class="card"><label style="margin-top:0">Bulan</label><input type="month" value="${mo}" onchange="bulan=this.value;render()">
+  <div class="kv" style="margin-top:12px"><span>Omzet (${L.n} pesanan selesai)</span><b>${rp(L.omzet)}</b></div><div class="kv"><span>Modal bahan & kemasan</span><span>− ${rp(L.hpp)}</span></div><div class="kv"><span>Biaya operasional</span><span>− ${rp(L.biaya)}</span></div><div class="kv tot"><span>Laba bersih</span><span style="color:${warna(L.laba)}">${rp(L.laba)}</span></div>
+  <div class="btns"><button class="btn sec" onclick="shareText(ringkas('${mo}'))">Bagikan ringkasan</button></div></div>
+  <div class="card"><h2>Penjualan per menu</h2>${Object.entries(L.per).sort((a,b)=>b[1].u-a[1].u).map(([k,v])=>`<div class="row" style="cursor:default"><div><div class="t">${esc(k)}</div><div class="s">${v.q} pcs · ${rp(v.v)}</div></div><b style="color:${warna(v.u)}">+${rp(v.u)}</b></div>`).join('')||'<div class="empty">Belum ada pesanan selesai bulan ini.</div>'}</div>
+  <div class="card"><h2>Biaya operasional</h2><div class="hint" style="margin-top:0">Di luar bahan resep: gas, listrik, ongkir, iklan, sewa, dll.</div>${L.B.map(b=>`<div class="row" style="cursor:default"><div><div class="t">${esc(b.ket)}</div><div class="s">${tglID(b.tgl)}</div></div><div style="display:flex;gap:8px;align-items:center"><b>${rp(b.jumlah)}</b><button class="x" style="height:32px;width:32px" onclick="hapus('biaya','${b.id}')">×</button></div></div>`).join('')||'<div class="empty">Belum ada biaya bulan ini.</div>'}
+  <div class="grid2" style="margin-top:8px"><input id="bk" placeholder="Keterangan"><input id="bj" type="number" inputmode="decimal" placeholder="Rp"></div><div class="btns"><button class="btn sec" onclick="tambahBiaya('${mo}')">+ Tambah biaya</button></div></div>`;
+}
+function tambahBiaya(mo){const k=document.getElementById('bk').value.trim(),j=num(document.getElementById('bj').value);if(!k||j<=0)return toast('Isi keterangan dan jumlah');S.biaya.push({id:uid(),tgl:mo===ymd().slice(0,7)?ymd():mo+'-01',ket:k,jumlah:j});save();render();toast('Biaya ditambahkan')}
+function ringkas(mo){const L=laporan(mo),nm=new Date(mo+'-01T00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'});return `*Laporan ${S.setting.usaha} – ${nm}*\nPesanan selesai: ${L.n}\nOmzet: ${rp(L.omzet)}\nModal bahan & kemasan: ${rp(L.hpp)}\nBiaya operasional: ${rp(L.biaya)}\n*Laba bersih: ${rp(L.laba)}*\n\nMenu terlaris:\n`+Object.entries(L.per).sort((a,b)=>b[1].q-a[1].q).slice(0,5).map(([k,v])=>`• ${k}: ${v.q} pcs (untung ${rp(v.u)})`).join('\n')}
+
+/* ---------- bagikan ---------- */
+function shareText(t,phone){openSheet(`<h3>Siap dikirim</h3><div class="hint" style="margin-top:0">Boleh diedit dulu sebelum dikirim.</div><textarea id="shareT" rows="11" style="margin-top:8px">${esc(t)}</textarea><div class="btns"><button class="btn wa" onclick="kirimWA(document.getElementById('shareT').value,'${esc(phone||'')}')">Kirim ke WhatsApp</button><button class="btn sec" onclick="salin(document.getElementById('shareT').value)">Salin teks</button></div>`)}
+function normWA(p){p=String(p||'').replace(/\D/g,'');if(p.startsWith('0'))p='62'+p.slice(1);return p}
+function kirimWA(t,p){window.open('https://wa.me/'+normWA(p)+'?text='+encodeURIComponent(t),'_blank')}
+function salin(t){const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Teks disalin')}catch(e){toast('Gagal menyalin')}a.remove()};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>toast('Teks disalin'),fb);else fb()}
+
+/* ---------- pengaturan, cadangan, prompt ---------- */
+function hapus(k,id){if(!confirm('Hapus data ini?'))return;S[k]=S[k].filter(x=>x.id!==id);save();closeSheet();render();toast('Dihapus')}
+function kosongkan(){if(!confirm('Hapus semua contoh pesanan dan biaya? Bahan dan resep contoh tetap ada untuk kamu ubah.'))return;S.pesanan=[];S.biaya=[];S.onboard=false;save();closeSheet();render();toast('Siap dipakai untuk usahamu')}
+function hapusSemua(){if(!confirm('Hapus SEMUA data (bahan, resep, pesanan, biaya)? Tidak bisa dibatalkan.'))return;S={v:1,setting:S.setting,bahan:[],resep:[],pesanan:[],biaya:[],onboard:false};save();closeSheet();go('bahan')}
+function muatContoh(){if(!confirm('Ganti semua data dengan data contoh?'))return;S=contoh();isiHarga();save();closeSheet();go('home')}
+function pengaturan(){
+  openSheet(`<h3>⚙️ Pengaturan</h3><label>Nama usaha (tampil di nota & daftar harga)</label><input value="${esc(S.setting.usaha)}" oninput="S.setting.usaha=this.value;save();document.getElementById('usaha').textContent=this.value||'Dapur Cuan'">
+  <div class="btns"><button class="btn" onclick="promptAI()">🎁 Bonus: prompt AI siap pakai</button></div>
+  <div class="card" style="margin-top:12px"><h2>Cadangan data</h2><div class="hint" style="margin-top:0">Data tersimpan di HP ini saja. Unduh cadangan secara rutin, terutama sebelum ganti HP atau menghapus data browser.</div><div class="btns"><button class="btn sec sm" onclick="backup()">Unduh cadangan</button><label class="btn sec sm" style="margin:0;color:var(--br)">Pulihkan dari file<input type="file" accept=".json,application/json" style="display:none" onchange="pulihkan(this)"></label></div></div>
+  <div class="card"><h2>Data</h2><div class="btns"><button class="btn sec sm" onclick="kosongkan()">Hapus contoh pesanan</button><button class="btn sec sm" onclick="muatContoh()">Muat ulang contoh</button><button class="btn danger sm" onclick="hapusSemua()">Hapus semua data</button></div></div>
+  <div class="hint">Dapur Cuan v1 · TemplateCenter</div>`);
+}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='dapur-cuan-cadangan-'+ymd()+'.json';document.body.appendChild(a);a.click();a.remove();toast('Cadangan diunduh')}
+function pulihkan(inp){const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d.v||!Array.isArray(d.resep))throw 0;S=d;save();closeSheet();go('home');toast('Data dipulihkan')}catch(e){toast('File cadangan tidak valid')}};rd.readAsText(f)}
+function promptAI(){
+  const menu=S.resep.map(r=>`${r.nama} (${rp(hitung(r).harga)})`).join(', ')||'[isi menu kamu]';
+  const top=S.resep.map(r=>({r,h:hitung(r)})).sort((a,b)=>b.h.untung-a.h.untung)[0];
+  const P=[
+    ['📣 Caption promosi',`Kamu copywriter untuk usaha kue rumahan bernama "${S.setting.usaha}". Buatkan 5 caption singkat untuk status WhatsApp dan Instagram yang mempromosikan ${top?top.r.nama+' seharga '+rp(top.h.harga):'menu andalan kami'}. Gaya santai, hangat, bahasa Indonesia sehari-hari, maksimal 3 kalimat per caption, sertakan ajakan pesan lewat WA, jangan pakai klaim berlebihan.`],
+    ['💬 Balas chat pelanggan',`Saya penjual kue rumahan "${S.setting.usaha}". Menu dan harga: ${menu}. Buatkan template balasan WhatsApp yang sopan dan ramah untuk: (1) pelanggan tanya harga, (2) pelanggan minta diskon/nego, (3) pelanggan tanya bisa kirim atau tidak, (4) konfirmasi pesanan dan minta DP 50%, (5) mengingatkan pelunasan H-1. Singkat, jelas, bahasa Indonesia sehari-hari.`],
+    ['🍰 Ide menu & paket',`Ini menu usaha kue saya beserta harga jualnya: ${menu}. Sarankan 5 ide paket/bundling (misal paket arisan, hampers, snack box) lengkap dengan isi dan harga paket yang masuk akal, plus 3 ide menu baru yang bahannya mirip dengan menu yang sudah ada supaya tidak banyak belanja bahan baru.`],
+    ['📅 Kalender konten 2 minggu',`Buatkan kalender konten 14 hari untuk Instagram/TikTok usaha kue rumahan "${S.setting.usaha}" dengan menu: ${menu}. Untuk tiap hari tulis: ide konten (video/foto), hook kalimat pertama, dan ajakan pesan. Campur konten proses bikin kue, testimoni (dikumpulkan dari pelanggan asli), promo, dan edukasi.`],
+    ['📊 Baca laporan bulanan',`Ini ringkasan usaha kue saya bulan ini:\n${ringkas(ymd().slice(0,7))}\n\nTolong analisis: menu mana yang sebaiknya didorong, apakah ada biaya yang terlalu besar, dan 3 langkah konkret untuk menaikkan laba bulan depan. Jawab singkat dan praktis.`]
+  ];
+  openSheet(`<h3>🎁 Prompt AI siap pakai</h3><div class="hint" style="margin-top:0">Sudah terisi otomatis dengan nama usaha, menu, dan harga kamu. Salin, lalu tempel ke ChatGPT, Claude, atau Gemini.</div><div style="margin-top:10px">${P.map(([j,t],i)=>`<div class="prompt"><b>${j}</b><p id="pr${i}">${esc(t)}</p><button class="btn sec sm" onclick="salin(document.getElementById('pr${i}').textContent)">Salin prompt</button></div>`).join('')}</div><button class="btn sec" onclick="pengaturan()">Kembali</button>`);
+}
+
+/* ---------- mulai ---------- */
+function isiHarga(){S.pesanan.forEach(p=>p.items.forEach(i=>{if(!num(i.harga))i.harga=hitung(resepById(i.resepId)).harga}))}
+(function(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v){S=s;render();return}}catch(e){}S=contoh();isiHarga();save();render()})();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
