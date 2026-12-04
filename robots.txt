@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /aplikasi-k8w2r/
+Disallow: /juragan-q4m9z/
