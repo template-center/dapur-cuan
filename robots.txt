@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /aplikasi-k8w2r/
